@@ -1,10 +1,13 @@
 # Official Caddy builder and Debian bases; publisher evidence: README.md.
 FROM docker.io/library/caddy:2.11.9-builder-alpine@sha256:646fee578e680989ca5c7fd1ce6f1de574d19fd71ef2221810cc0510a9f40c86 AS build
 ARG TAILSCALE_PLUGIN_REVISION=de41b249af4fd2083612c3b2303197e92787d1c5
+ARG TAILSCALE_VERSION=v1.106.4
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local XCADDY_SETCAP=0 GOMAXPROCS=2 GOFLAGS=-p=2
 RUN xcaddy build v2.11.9 \
     --with github.com/tailscale/caddy-tailscale@${TAILSCALE_PLUGIN_REVISION} \
+    --with tailscale.com/tsnet@${TAILSCALE_VERSION} \
     --output /out/caddy \
+    && go version -m /out/caddy | awk -v want="$TAILSCALE_VERSION" '$1 == "dep" && $2 == "tailscale.com" && $3 == want { found=1 } END { exit !found }' \
     && /out/caddy version | grep -E '^v2\.11\.9([[:space:]]|$)' \
     && /out/caddy list-modules | grep -Fx tailscale
 

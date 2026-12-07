@@ -20,6 +20,12 @@ Only the Caddy binary differs between variants. Neither image includes a
 Caddyfile, trust-store changes, site paths, credentials, or live service config.
 The Debian digest is the existing amd64 manifest; these recipes target amd64.
 
+Renovate tracks the embedded `tailscale.com` version separately from the plugin
+commit, using published Tailscale releases rather than all Go tags. The plugin
+build selects `tsnet` at that version and verifies the linked module with
+`go version -m`. Caddy pull requests build and smoke-test the plugin without
+publishing. Passing this check does not change a running service.
+
 ## Publisher and pin evidence
 
 All bases are official Docker Library images, with tags and immutable digests.
