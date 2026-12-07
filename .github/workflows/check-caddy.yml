@@ -1,0 +1,18 @@
+name: Check Caddy plugin
+
+on:
+  pull_request:
+    paths:
+      - caddy/**
+      - .github/workflows/check-caddy.yml
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build --tag caddy-plugin:check --file caddy/Containerfile caddy
+      - run: sh caddy/test.sh caddy-plugin:check plugin
