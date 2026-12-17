@@ -14,7 +14,7 @@ RUN wget -qO /tmp/source.tar.gz https://codeload.github.com/nats-nui/nui/tar.gz/
     && tar -xzf /tmp/source.tar.gz --strip-components=1 -C /src \
     && rm /tmp/source.tar.gz
 
-FROM docker.io/library/node:22-alpine3.23@sha256:6868d4695b947ee120bffaa463fecd68cde370d7bfec92955e7c8ac576b4f475 AS frontend
+FROM docker.io/library/node:26-alpine3.23@sha256:b8c56f4bf34a261b6f580d6b0bc56cee3bd0271208a8457935d47d5778b411cc AS frontend
 WORKDIR /src/frontend
 COPY --from=source /src/frontend/ ./
 COPY package-lock.json ./package-lock.json
